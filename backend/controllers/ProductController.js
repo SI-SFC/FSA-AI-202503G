@@ -49,8 +49,8 @@ export const UpdateProduct = async (req,res)=>{
         {
             name: req.body.name,
             price: req.body.price,
-            image: req.file ? req.file.filename : null
-            // ...req.file && {image: req.file.filename}
+            // image: req.file ? req.file.filename : null
+            ...req.file && {image: req.file.filename}
         },
         {new: true}
     )
