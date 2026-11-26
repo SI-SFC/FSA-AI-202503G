@@ -1,6 +1,7 @@
 import axios from "axios"
 import { useEffect } from "react"
 import { useState } from "react"
+import { Link } from "react-router-dom"
 
 const GetProduct = () => {
 
@@ -37,9 +38,11 @@ const GetProduct = () => {
                                         <h5 className="card-title">{items.name}</h5>
                                         <p className="card-text">Price: ${items.price}</p>
                                         <div className="d-flex justify-content-between mb-2">
+                                            <Link to={`/EditProduct/${items._id}`}>
                                             <a className="btn btn-primary">
                                                 <i className="fa-solid fa-pen-to-square"></i>
                                             </a>
+                                            </Link>
                                             <a onClick={()=>{deleteProduct(items._id)}} className="btn btn-danger">
                                                 <i className="fa-solid fa-trash"></i>
                                             </a>

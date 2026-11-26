@@ -5,6 +5,7 @@ import CreateStudent from "./components/CreateStudent"
 import UpdateStudent from "./components/UpdateStudent"
 import CreateProduct from "./components/CreateProduct"
 import GetProduct from "./components/GetProduct"
+import UpdateProduct from "./components/UpdateProduct"
 
 const App = () => {
   return (
@@ -16,6 +17,7 @@ const App = () => {
             <Route path="/update/:id" element={<UpdateStudent />} />
             <Route path="/addProduct" element={<CreateProduct />} />
             <Route path="/GetProduct" element={<GetProduct />} />
+            <Route path="/EditProduct/:id" element={<UpdateProduct />} />
           </Routes>
         </BrowserRouter> 
     </>
