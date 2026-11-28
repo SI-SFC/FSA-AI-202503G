@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import studentRoutes from "./routes/StudentRoute.js";
 import ProductRouter from "./routes/ProductRoute.js";
+import UserRoutes from "./routes/UserRoute.js";
 
 const app = express();
 app.use(cors());
@@ -10,6 +11,7 @@ app.use(express.json());
 app.use("/uploads",express.static("uploads"));
 app.use("/api",studentRoutes);
 app.use("/api",ProductRouter);
+app.use("/api",UserRoutes);
 
 app.get("/",(req,res)=>{
     res.send("Welcome to my Server")

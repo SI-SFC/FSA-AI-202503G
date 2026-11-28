@@ -2,6 +2,7 @@ import axios from 'axios';
 import React from 'react'
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 export const CreateProduct = () => {
 
@@ -20,7 +21,7 @@ export const CreateProduct = () => {
 
         const response = await axios.post("http://localhost:3000/api/product", formData);
         console.log(response.data);
-        alert("Product Created Successfully");
+        toast.success("Product Added Succussfully")
         setName("");
         setPrice("");
         setImage(null);

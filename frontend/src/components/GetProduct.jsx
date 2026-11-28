@@ -2,6 +2,7 @@ import axios from "axios"
 import { useEffect } from "react"
 import { useState } from "react"
 import { Link } from "react-router-dom"
+import { toast } from "react-toastify"
 
 const GetProduct = () => {
 
@@ -20,6 +21,7 @@ const GetProduct = () => {
         if(window.confirm("Are you Sure!")){
             await axios.delete(`http://localhost:3000/api/product/${id}`)
             setProducts(products.filter((items)=> items._id !== id))
+            toast.info("Product Deleted Successfully")
         }
     }
 

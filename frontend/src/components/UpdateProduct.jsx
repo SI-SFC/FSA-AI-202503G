@@ -2,6 +2,7 @@ import axios from "axios";
 import { useState } from "react";
 import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom"
+import { toast } from "react-toastify";
 
 export const UpdateProduct = () => {
 
@@ -19,7 +20,6 @@ export const UpdateProduct = () => {
             setName(response.data.name);
             setPrice(response.data.price);
             setOldImage(response.data.image);
-            
         }
 
         fetchProductbyId();
@@ -28,13 +28,15 @@ export const UpdateProduct = () => {
     const formHandle = async (e)=>{
         e.preventDefault()
 
-        const updateproduct = await axios.put(`http://localhost:3000/api/product/${id}`,{
-            name: Name,
-            price: Price,
-            image: NewImage ? NewImage : OldImage
-        })
+        const formData = new FormData();
+        formData.append("name", Name);
+        formData.append("price", Price);
+        if(NewImage){
+            formData.append("image", NewImage);
+        }
+        const updateproduct = await axios.put(`http://localhost:3000/api/product/${id}`,formData)
 
-        window.alert("Product Updated Succesfully")
+        toast.success("Product Update Successfully")
         nav('/getproduct')
     }
 

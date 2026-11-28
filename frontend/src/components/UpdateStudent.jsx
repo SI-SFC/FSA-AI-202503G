@@ -1,6 +1,7 @@
 import axios from 'axios/unsafe/axios.js';
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify';
 
 export const UpdateStudent = () => {
 
@@ -29,7 +30,8 @@ export const UpdateStudent = () => {
         }
         await axios.put(`http://localhost:3000/api/student/${id}`,Uptstd)
         .then((res)=>{
-            window.alert("Student Updated Successfully")
+            toast.success("Student Update Successfully")
+            
             navigate("/")
         })
     }

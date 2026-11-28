@@ -1,6 +1,7 @@
 import { useState } from "react"
 import axios from './../../node_modules/axios/lib/axios'
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export const CreateStudent = () => {
   const [Name,setName] = useState("");
@@ -15,10 +16,10 @@ export const CreateStudent = () => {
     axios.post("http://localhost:3000/api/student",stdObj)
     .then((res)=>{
       console.log(res.data)
-      window.alert('Student Added Successfully')
+      toast.success("Student Added Succesfully")
       setName("")
       setAge("")
-      nav("/")
+      nav("/read")
     });
   }
   return (

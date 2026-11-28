@@ -1,6 +1,7 @@
 import axios from 'axios/unsafe/axios.js';
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 export const GetStudents = () => {
     const [students,setStudent] = useState([]);
@@ -10,6 +11,7 @@ export const GetStudents = () => {
             await axios.delete(`http://localhost:3000/api/student/${id}`)
             .then((res)=>{
                 console.log(res.data)
+                toast.info("Student Deleted Successfully")
                 setStudent(students.filter((item)=> item._id !== id));
             })
         }
