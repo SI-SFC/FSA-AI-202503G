@@ -2,13 +2,14 @@ import UserModel from "../models/UserModel.js"
 import bcrypt from "bcrypt"
 
 export const signup = async (req,res)=>{
-    const newUser = new UserModel({
+
+    const hashedpassword = await bcrypt.hash(req.password,10)
+
+    const newUser = await UserModel.create({
         username: req.username,
         email: req.email,
-        password: bcrypt.hash(req.password)
+        password: hashedpassword
     })
-
-    await newUser.save();
 
     res.json({message: "User Registered Successfully",newUser})
 }
