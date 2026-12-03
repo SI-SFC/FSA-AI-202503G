@@ -5,10 +5,17 @@ import studentRoutes from "./routes/StudentRoute.js";
 import ProductRouter from "./routes/ProductRoute.js";
 import UserRoutes from "./routes/UserRoute.js";
 import cookieParser from "cookie-parser";
+import 'dotenv/config';
+
 
 const app = express();
 app.use(cookieParser());
-app.use(cors());
+app.use(cors(
+    {
+        origin: process.env.FRONTEND_URL,
+        credentials: true 
+    }
+));
 app.use(express.json());
 app.use("/uploads",express.static("uploads"));
 app.use("/api",studentRoutes);
@@ -19,7 +26,7 @@ app.get("/",(req,res)=>{
     res.send("Welcome to my Server")
 })
 
-mongoose.connect("mongodb://localhost:27017/db03G")
+mongoose.connect(process.env.DB_URL)
 .then(()=>{
     console.log("Mongodb Connected")
 })
@@ -27,7 +34,7 @@ mongoose.connect("mongodb://localhost:27017/db03G")
     console.log("Connection Failed",error)
 })
 
-app.listen(3000,()=>{
-    console.log("Server is Running on Port 3000")
+app.listen(process.env.PORT,()=>{
+    console.log("Server is Running on Port", process.env.PORT)
 })
 
